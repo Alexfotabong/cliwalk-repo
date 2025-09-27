@@ -139,6 +139,11 @@ async def get_admin_user(current_user: User = Depends(get_current_user)):
         )
     return current_user
 
+# Health check endpoint
+@api_router.get("/")
+async def root():
+    return {"message": "Hospital Shift Management API"}
+
 # Auth endpoints
 @api_router.post("/auth/register", response_model=User)
 async def register(user_data: UserCreate, current_user: User = Depends(get_admin_user)):
