@@ -94,14 +94,13 @@ class ShiftAssignment(BaseModel):
 
 # Helper functions
 def verify_password(plain_password, hashed_password):
-    # Truncate password to 72 bytes if necessary for bcrypt
-    password_bytes = plain_password.encode('utf-8')[:72]
-    return pwd_context.verify(password_bytes.decode('utf-8'), hashed_password)
+    # Simple SHA256 hash verification for MVP
+    password_hash = hashlib.sha256(plain_password.encode()).hexdigest()
+    return password_hash == hashed_password
 
 def get_password_hash(password):
-    # Truncate password to 72 bytes if necessary for bcrypt
-    password_bytes = password.encode('utf-8')[:72]
-    return pwd_context.hash(password_bytes.decode('utf-8'))
+    # Simple SHA256 hash for MVP
+    return hashlib.sha256(password.encode()).hexdigest()
 
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     to_encode = data.copy()
